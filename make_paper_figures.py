@@ -356,7 +356,7 @@ def fig_wide(wide: list[dict[str, Any]], fig_dir: Path, *, K_main: int) -> None:
     ax.set_xticklabels([f"{p}\n($n={d}$)" for p, d in zip(orders, dims)])
     ax.set_xlabel("phase interaction order")
     ax.set_ylabel("energy error (RMS)")
-    ax.set_title("(a) representational breakdown")
+    ax.set_title("(a) energy error versus interaction order")
     ax.legend(frameon=False, fontsize=8)
 
     # (b) ratio vs K stays calibrated even under failure
@@ -370,7 +370,7 @@ def fig_wide(wide: list[dict[str, Any]], fig_dir: Path, *, K_main: int) -> None:
     ax.set_ylim(0, 1.1)
     ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel(r"$E_K/\mathfrak{C}_K$")
-    ax.set_title("(b) indicator remains large under failure")
+    ax.set_title("(b) empirical calibration ratio")
     ax.legend(frameon=False, fontsize=8)
 
     fig.tight_layout()
@@ -599,7 +599,7 @@ def sweep_table(sweep: list[dict[str, Any]], tab_dir: Path, *, K_main: int) -> N
         f"& $E_{{{K_main}}}/\\mathfrak{{C}}_{{{K_main}}}$ "
         f"& $\\|\\mathcal R[\\widehat u^{{{K_main}}}]\\|$ "
         f"& $E^{{\\rm direct}}$ & $\\|\\mathcal R[v^{{\\rm direct}}]\\|$ "
-        f"& $t_{{K={K_main}}}$ (s) & mem (GB) \\\\"
+        f"& $t_{{K={K_main}}}$ (s) & mem (GiB) \\\\"
     )
     any_rows = False
     for family in ("chain", "ring"):
