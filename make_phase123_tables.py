@@ -120,10 +120,11 @@ def main():
             reasons = sorted({r["stop_reason"] for r in rs})
             display_reason = {
                 "certified": "indicator",
-                "floor_certificate": "indicator_floor",
+                "floor_certificate": "indicator floor",
             }
+            # Plain words in the table: "max_steps" is printed as "max steps".
             reason = "/".join(
-                display_reason.get(r, r).replace("_", "\\_") for r in reasons
+                display_reason.get(r, r).replace("_", " ") for r in reasons
             )
             Ks = sorted(int(r["K"]) for r in rs)
             eps = sorted(int(r["epochs_used"]) for r in rs)

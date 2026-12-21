@@ -595,7 +595,7 @@ def sweep_table(sweep: list[dict[str, Any]], tab_dir: Path, *, K_main: int) -> N
     lines.append("\\begin{tabular}{lrcccccccc}")
     lines.append("\\toprule")
     lines.append(
-        f"family & $d$ & $E_{{{K_main}}}$ & $\\mathfrak{{C}}_{{{K_main}}}$ "
+        f"family & $n$ & $E_{{{K_main}}}$ & $\\mathfrak{{C}}_{{{K_main}}}$ "
         f"& $E_{{{K_main}}}/\\mathfrak{{C}}_{{{K_main}}}$ "
         f"& $\\|\\mathcal R[\\widehat u^{{{K_main}}}]\\|$ "
         f"& $E^{{\\rm direct}}$ & $\\|\\mathcal R[v^{{\\rm direct}}]\\|$ "

@@ -32,6 +32,20 @@ The first command verifies the archived data checksums and writes `tables/result
 
 The checked-in `figures/` directory contains the manuscript figures; `tables/` contains the generated tables and numerical summary.
 
+## Update the manuscript
+
+The manuscript lives on Overleaf, and this repository is never uploaded there. When this repository is cloned as `code/` inside the paper's Overleaf clone, two commands move the outputs across:
+
+```bash
+python to_paper.py          # rebuild from runs/, then update ../figs and ../tables
+./push_figures.sh -n        # show what would go to Overleaf
+./push_figures.sh           # commit figs/ and tables/ in the paper and push
+```
+
+`to_paper.py` runs the two generators into `reruns/paper/` and copies only the files the manuscript uses, under the names it uses (`adaptive_table.tex` becomes `adaptive_table_edited.tex`). A figure whose pixels are unchanged is left alone. It refuses to run when matplotlib or numpy differ from `requirements.txt`, because another version draws slightly different pixels. `figs/PROVENANCE.txt` in the paper records the commit of this repository behind each file.
+
+The tables are generated exactly as the manuscript prints them; they are not edited by hand in the paper.
+
 ## Run the experiments
 
 ```bash
@@ -64,6 +78,7 @@ python summarize_results.py --runs-root reruns --output reruns/tables/results_su
 | `phase1_baselines.py` | Joint composite and sequential nonlinear baselines |
 | `phase2_adaptive.py` | Indicator-driven inner and outer stopping |
 | `phase3_unforced.py` | Unforced high-dimensional Cole--Hopf benchmark |
+| `to_paper.py`, `push_figures.sh` | Place the outputs in the paper's Overleaf clone and send them |
 | `runs/` | Archived CSV results, training histories, and model checkpoints |
 | `figures/`, `tables/` | Manuscript outputs and recomputed statistics |
 | `logs/` | Original execution records with machine-specific paths removed |
