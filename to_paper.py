@@ -230,6 +230,12 @@ def main() -> int:
         updated[f"tables/{target}"] = version
         print(f"updated    tables/{target}")
 
+    # A file first written from uncommitted code is re-recorded once the same
+    # output comes from a clean commit.
+    if not version.endswith("+uncommitted"):
+        for name, old_version in recorded.items():
+            if old_version.endswith("+uncommitted") and name not in updated:
+                confirmed[name] = version
     entries = {**recorded, **confirmed, **updated}
     entries = {name: v for name, v in entries.items() if (out / name).exists()}
     if entries != recorded or not provenance.exists():

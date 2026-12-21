@@ -206,7 +206,7 @@ def fig_sweep_main(
     ax.set_yscale("log")
     ax.set_xticks(all_dims)
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    ax.set_xlabel("dimension $d$")
+    ax.set_xlabel("dimension $n$")
     ax.set_ylabel("RMS-normalized error and indicator")
     ax.set_title(rf"(a) $E_{{{K_main}}}$ (solid), $\mathfrak{{C}}_{{{K_main}}}$ (dashed), direct (dotted)")
     ax.legend(frameon=False, fontsize=7, loc="lower right", ncol=2)
@@ -215,17 +215,17 @@ def fig_sweep_main(
     ax = axes[1]
     for d in dims_present(ring_n):
         r_mean = [mean_std(ring_n, "Energy_over_Cert", d=d, K=k)[0] for k in Ks if k >= 1]
-        ax.plot([k for k in Ks if k >= 1], r_mean, "o-", color=colors[d], label=f"ring $d={d}$")
+        ax.plot([k for k in Ks if k >= 1], r_mean, "o-", color=colors[d], label=f"ring $n={d}$")
     for d in dims_present(chain_n):
         r_mean = [mean_std(chain_n, "Energy_over_Cert", d=d, K=k)[0] for k in Ks if k >= 1]
         ax.plot(
             [k for k in Ks if k >= 1], r_mean, "^--", color=colors[d], alpha=0.8,
-            label=f"chain $d={d}$",
+            label=f"chain $n={d}$",
         )
     ax.axhline(1.0, color="0.3", linewidth=0.8, linestyle=":")
     ax.set_ylim(0, 1.1)
     ax.set_xticks([k for k in Ks if k >= 1])
-    ax.set_xlabel("Newton--PINN step $K$")
+    ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel(r"$E_K/\mathfrak{C}_K$")
     ax.set_title("(b) empirical indicator calibration")
     ax.legend(frameon=False, ncol=2, fontsize=7)
@@ -251,7 +251,7 @@ def fig_sweep_budget(
     for d in dims:
         e_mean = [mean_std(main_n, "Energy_RMS", d=d, K=k)[0] for k in Ks]
         c_mean = [mean_std(main_n, "Certificate_RMS", d=d, K=k)[0] for k in Ks]
-        ax.semilogy(Ks, e_mean, "o-", color=colors[d], label=f"$d={d}$")
+        ax.semilogy(Ks, e_mean, "o-", color=colors[d], label=f"$n={d}$")
         kc = [k for k, c in zip(Ks, c_mean) if np.isfinite(c)]
         cc = [c for c in c_mean if np.isfinite(c)]
         ax.semilogy(kc, cc, "s--", color=colors[d], alpha=0.65, markersize=4)
@@ -274,8 +274,8 @@ def fig_sweep_budget(
         e2Ks = sorted({int(r["K"]) for r in ext2_n if int(r["d"]) == d})
         e_mean = [mean_std(ext2_n, "Energy_RMS", d=d, K=k)[0] for k in e2Ks]
         ax.semilogy(e2Ks, e_mean, "D-.", color=colors[d], markersize=4,
-                    label=rf"$d={d}$, $2\times$ ep/step")
-    ax.set_xlabel("Newton--PINN step $K$")
+                    label=rf"$n={d}$, $2\times$ ep/step")
+    ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel("RMS-normalized error and indicator")
     ax.set_title(r"ring family: $E_K$ (solid), $\mathfrak{C}_K$ (dashed)")
     ax.legend(frameon=False, ncol=2, fontsize=8, loc="upper right")
@@ -303,7 +303,7 @@ def fig_sweep_cost(sweep: list[dict[str, Any]], fig_dir: Path, *, K_main: int) -
     ax.set_yscale("log")
     ax.set_xticks(all_dims)
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
-    ax.set_xlabel("dimension $d$")
+    ax.set_xlabel("dimension $n$")
     ax.set_ylabel("training seconds")
     ax.set_title("computational cost (ring)")
     ax2 = ax.twinx()
@@ -353,7 +353,7 @@ def fig_wide(wide: list[dict[str, Any]], fig_dir: Path, *, K_main: int) -> None:
         ax.errorbar(orders, eD[:, 0], yerr=eD[:, 1], fmt="s--", color="C3", capsize=3,
                     label="direct PINN")
     ax.set_xticks(orders)
-    ax.set_xticklabels([f"{p}\n($d={d}$)" for p, d in zip(orders, dims)])
+    ax.set_xticklabels([f"{p}\n($n={d}$)" for p, d in zip(orders, dims)])
     ax.set_xlabel("phase interaction order")
     ax.set_ylabel("energy error (RMS)")
     ax.set_title("(a) representational breakdown")
@@ -365,10 +365,10 @@ def fig_wide(wide: list[dict[str, Any]], fig_dir: Path, *, K_main: int) -> None:
     colors = {d: plt.cm.viridis(v) for d, v in zip(dims, np.linspace(0.1, 0.8, len(dims)))}
     for d in dims:
         r_mean = [mean_std(wide_n, "Energy_over_Cert", d=d, K=k)[0] for k in Ks]
-        ax.plot(Ks, r_mean, "o-", color=colors[d], label=f"$d={d}$")
+        ax.plot(Ks, r_mean, "o-", color=colors[d], label=f"$n={d}$")
     ax.axhline(1.0, color="0.3", linewidth=0.8, linestyle=":")
     ax.set_ylim(0, 1.1)
-    ax.set_xlabel("Newton--PINN step $K$")
+    ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel(r"$E_K/\mathfrak{C}_K$")
     ax.set_title("(b) indicator remains large under failure")
     ax.legend(frameon=False, fontsize=8)
@@ -461,7 +461,7 @@ def fig_sweep_slices(
         ax.set_xlabel("$x_1$")
         ax.set_ylabel("$x_2$")
         ax.set_title(
-            rf"$d={d}$: $\max|\widehat u^K-u_{{\rm ex}}|={err.max():.3f}$, "
+            rf"$n={d}$: $\max|\widehat u^K-u_{{\rm ex}}|={err.max():.3f}$, "
             rf"peak/RMS $={err.max()/err_rms:.1f}$"
         )
         ax.grid(False)
@@ -497,7 +497,7 @@ def fig_exp1_main(exp1_dir: Path, fig_dir: Path) -> None:
     ax.semilogy(K, E, "o-", label=r"true error $E_K$")
     fin = np.isfinite(C)
     ax.semilogy(K[fin], C[fin], "s--", label=r"residual indicator $\mathfrak{C}_K$")
-    ax.set_xlabel("Newton--PINN step $K$")
+    ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel("energy norm")
     ax.set_title("(a) error and residual indicator")
     ax.legend(frameon=False)
@@ -517,7 +517,7 @@ def fig_exp1_main(exp1_dir: Path, fig_dir: Path) -> None:
     ax = axes[2]
     fin = np.isfinite(ratio)
     ax.plot(K[fin], ratio[fin], "o-")
-    ax.set_xlabel("Newton--PINN step $K$")
+    ax.set_xlabel("Newton\u2013PINN step $K$")
     ax.set_ylabel(r"$E_K/\mathfrak{C}_K$")
     ax.set_title("(c) calibration ratio")
 
